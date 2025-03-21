@@ -27,7 +27,7 @@ class AlertRequest extends FormRequest
             'status' => 'required|in:pending,responded,expired',
             'expired_at' => 'nullable|date',
             'response.id' => 'nullable|exists:responses,id',
-            'user.id' => 'nullable|exist:user,id'
+            'user.id' => 'nullable|exist:users,id'
         ];
     }
 }
