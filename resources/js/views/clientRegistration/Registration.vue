@@ -1,22 +1,20 @@
 <script setup>
 import { ref, reactive, watch, onMounted } from "vue";
-import useRoles from "../../composables/roles.js";
-import useRegions from "../../composables/region.js";
-import useProvinces from "../../composables/province.js";
-import useMunicipalities from "../../composables/municipality.js";
-import useRivers from "../../composables/river.js";
-import useStaffs from "../../composables/staff.js";
-import { defineProps, defineEmits } from "vue";
+import useStaffs from "../../composables/staff";
+import useRegions from "../../composables/region";
+import useProvinces from "../../composables/province";
+import useMunicipalities from "../../composables/municipality";
+import useRivers from "../../composables/river";
+import useRoles from "../../composables/roles";
 
-// ✅ Define props explicitly
 const props = defineProps({
     staff: Object
 });
 
-// ✅ Define emits explicitly
 const emit = defineEmits(["reloadStaffs", "input"]);
 
-const { errors, is_loading, is_success, storeStaff, updateStaff } = useStaffs();
+
+const { errors, is_loading, is_success, storeWalkinStaff, updateStaff } = useStaffs();
 const { roles, getRoles } = useRoles();
 const { regions, getRegions } = useRegions();
 const { provinces, getProvinces } = useProvinces();
@@ -37,7 +35,6 @@ const initialState = {
 };
 const form = reactive({ ...initialState });
 
-// ✅ Fix: Use `props.staff` safely
 watch(
     () => props.staff,
     (value) => {
@@ -61,7 +58,7 @@ const save = async () => {
     if (props.staff && props.staff.id) {
         await updateStaff({ ...form });
     } else {
-        await storeStaff({ ...form });
+        await storeWalkinStaff({ ...form });
     }
 
     if (is_success.value == true) {
@@ -78,9 +75,8 @@ onMounted(() => {
     getRivers();
 });
 </script>
-
 <template>
-    <div>
+     <div>
         <v-card>
             <v-card-title class="mt-2">
                 <span class="text-h5">Register</span>
